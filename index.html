@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>花痕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap');
+
+  :root{
+    --paper: #F6F3EE;
+    --ink: #2A2826;
+    --ink-soft: #5C574F;
+    --mauve: #A9677A;
+    --sage: #7C8768;
+    --line: #DCD5C8;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html,body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif SC', serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body{
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    padding: 8vh 6vw 12vh;
+  }
+
+  .page{
+    max-width: 620px;
+    width: 100%;
+    position: relative;
+  }
+
+  /* 贯穿全页的"痕" —— 一条手绘般的墨线，随内容蜿蜒而下 */
+  .trace{
+    position:absolute;
+    left: -34px;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    z-index: 0;
+  }
+  .trace svg{ height:100%; width:100%; overflow:visible; }
+  .trace path{
+    stroke: var(--mauve);
+    stroke-width: 1.4;
+    fill:none;
+    opacity: 0.55;
+    stroke-dasharray: 4 5;
+  }
+  .trace circle{ fill: var(--mauve); opacity:0.7; }
+
+  header{
+    margin-bottom: 8vh;
+    position: relative;
+  }
+
+  .eyebrow{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--sage);
+    letter-spacing: 0.12em;
+    margin-bottom: 18px;
+    display:block;
+  }
+
+  h1{
+    font-size: clamp(52px, 10vw, 76px);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  h1 span{
+    display:inline-block;
+    color: var(--mauve);
+  }
+
+  .sub{
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    font-weight: 300;
+  }
+
+  main p{
+    font-size: 18px;
+    line-height: 2.15;
+    color: var(--ink);
+    font-weight: 300;
+    margin-bottom: 1.6em;
+    max-width: 480px;
+  }
+
+  main p:first-of-type::first-letter{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    color: var(--mauve);
+    float:left;
+    line-height: 0.8;
+    margin: 6px 8px 0 0;
+    font-style: italic;
+  }
+
+  .mark{ color: var(--mauve); font-weight:600; }
+
+  footer{
+    margin-top: 10vh;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+  }
+
+  footer .petal{
+    color: var(--sage);
+  }
+
+  @media (max-width: 640px){
+    .trace{ left: -18px; }
+    body{ padding: 10vh 8vw 10vh; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="page">
+
+    <div class="trace" aria-hidden="true">
+      <svg viewBox="0 0 10 800" preserveAspectRatio="none">
+        <path d="M5,0 C 8,80 2,160 5,240 C 8,320 2,400 5,480 C 8,560 2,640 5,720 C 7,760 4,780 5,800" />
+        <circle cx="5" cy="60" r="2.2"></circle>
+        <circle cx="5" cy="310" r="2.2"></circle>
+        <circle cx="5" cy="540" r="2.2"></circle>
+        <circle cx="5" cy="700" r="2.2"></circle>
+      </svg>
+    </div>
+
+    <header>
+      <span class="eyebrow">personal space</span>
+      <h1>花<span>痕</span></h1>
+      <p class="sub">记录 · 分享 · 留痕</p>
+    </header>
+
+    <main>
+      <p>你好，我是<span class="mark">花痕</span>。这里是我记录与分享的角落——关于生活里的所思所感，关于值得留下的点滴瞬间。</p>
+      <p>不追求宏大的叙事，只希望留下真实的痕迹，也希望这些文字能与你产生一些共鸣。</p>
+      <p>欢迎常来看看，一起交流分享。</p>
+    </main>
+
+    <footer>
+      <span>huahen.dpdns.org</span>
+      <span class="petal">◈</span>
+    </footer>
+
+  </div>
+
+</body>
+</html>
