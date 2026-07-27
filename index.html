@@ -131,9 +131,172 @@
     color: var(--sage);
   }
 
+  /* ---- expanded profile sections ---- */
+  .block{
+    position: relative;
+    z-index: 1;
+    margin-bottom: 9vh;
+  }
+
+  .block-label{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--sage);
+    letter-spacing: 0.14em;
+    margin-bottom: 16px;
+    display:block;
+  }
+
+  .block h2{
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 26px;
+    color: var(--ink);
+  }
+
+  .skill-group{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 34px;
+    margin-top: 6px;
+  }
+
+  .skill-item{ flex: 1 1 200px; }
+
+  .skill-item h3{
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--mauve);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .skill-item p{
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 10px;
+    max-width: none;
+  }
+
+  .tag-row{ display:flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag{
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    padding: 5px 12px;
+    border-radius: 999px;
+    transition: border-color .3s ease, color .3s ease, background .3s ease;
+  }
+
+  .tag:hover{
+    border-color: var(--mauve);
+    color: var(--mauve);
+    background: rgba(169,103,122,0.06);
+  }
+
+  .timeline-list{ list-style:none; }
+
+  .timeline-item{
+    display:grid;
+    grid-template-columns: 64px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .timeline-item:last-child{ border-bottom: 1px solid var(--line); }
+  .timeline-item:nth-child(even){ padding-left: 26px; }
+
+  .timeline-year{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--mauve);
+    padding-top: 2px;
+  }
+
+  .timeline-body h3{
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .timeline-body p{
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .contact-block .invite{
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    max-width: 480px;
+  }
+
+  .mail-link{
+    position: relative;
+    display:inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--mauve);
+    text-decoration: none;
+    padding-bottom: 4px;
+    background-image: linear-gradient(var(--mauve), var(--mauve));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size .4s ease;
+  }
+
+  .mail-link:hover{ background-size: 100% 1px; }
+
+  .social-row{
+    margin-top: 22px;
+    display:flex;
+    gap: 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  .social-row a{
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: color .3s ease, border-color .3s ease;
+  }
+
+  .social-row a:hover{ color: var(--mauve); border-color: var(--mauve); }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+
+  .reveal.in-view{ opacity: 1; transform: translateY(0); }
+
   @media (max-width: 640px){
     .trace{ left: -18px; }
     body{ padding: 10vh 8vw 10vh; }
+    .timeline-item{ grid-template-columns: 48px 1fr; }
+    .timeline-item:nth-child(even){ padding-left: 0; }
   }
 </style>
 </head>
@@ -163,12 +326,95 @@
       <p>欢迎常来看看，一起交流分享。</p>
     </main>
 
+    <section class="block skills reveal">
+      <span class="block-label">what i do</span>
+      <h2>专注的几件事</h2>
+      <div class="skill-group">
+        <div class="skill-item">
+          <h3>前端开发</h3>
+          <p>用代码搭建安静好用的界面，偏爱手写的 CSS 胜过厚重的框架。</p>
+          <div class="tag-row">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">静态站点</span>
+          </div>
+        </div>
+        <div class="skill-item">
+          <h3>文字写作</h3>
+          <p>写随笔、写观察、偶尔写给自己看的短篇，速度不快，但坚持记录。</p>
+          <div class="tag-row">
+            <span class="tag">随笔</span>
+            <span class="tag">城市观察</span>
+            <span class="tag">短篇</span>
+          </div>
+        </div>
+        <div class="skill-item">
+          <h3>影像与摄影</h3>
+          <p>用胶片和手机记录路上的光线，不追求技术，只留一点当时的心情。</p>
+          <div class="tag-row">
+            <span class="tag">胶片</span>
+            <span class="tag">城市漫游</span>
+            <span class="tag">日常</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block timeline reveal">
+      <span class="block-label">a rough timeline</span>
+      <h2>一些时间的切片</h2>
+      <ul class="timeline-list">
+        <li class="timeline-item">
+          <span class="timeline-year">2019</span>
+          <div class="timeline-body">
+            <h3>开始写字</h3>
+            <p>在一个几乎没人看的博客里，断断续续写下第一批文字。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">2021</span>
+          <div class="timeline-body">
+            <h3>转向独立开发</h3>
+            <p>从写文字延伸到写代码，开始给自己的想法搭一个个小小的页面。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">2024</span>
+          <div class="timeline-body">
+            <h3>搭建"花痕"</h3>
+            <p>把写作、代码和影像放进同一个空间，作为记录与留痕的地方。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block contact contact-block reveal">
+      <span class="block-label">say hello</span>
+      <p class="invite">如果这些文字或画面让你想聊聊，写信给我。</p>
+      <a class="mail-link" href="mailto:hello@huahen.dpdns.org">hello@huahen.dpdns.org</a>
+      <div class="social-row">
+        <a href="https://github.com/huahen" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </section>
+
     <footer>
       <span>huahen.dpdns.org</span>
       <span class="petal">◈</span>
     </footer>
 
   </div>
+
+  <script>
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  </script>
 
 </body>
 </html>
