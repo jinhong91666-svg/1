@@ -133,8 +133,20 @@
 
   footer .links{
     display:flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  footer .contact-row{
+    display:flex;
     gap: 18px;
     align-items:baseline;
+  }
+
+  footer .wechat{
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
   }
 
   footer a{
@@ -202,8 +214,14 @@
     <footer>
       <span>huahen.dpdns.org</span>
       <span class="links">
-        <span class="contact-label">联系我们</span>
-        <a href="https://v.douyin.com/ab7RR3IY2hE/" target="_blank" rel="noopener noreferrer" class="douyin">抖音</a>
+        <span class="contact-row">
+          <span class="contact-label">联系我们</span>
+          <a href="https://v.douyin.com/ab7RR3IY2hE/" target="_blank" rel="noopener noreferrer" class="douyin">抖音</a>
+        </span>
+        <span class="contact-row">
+          <span class="contact-label">联系我们</span>
+          <span class="wechat">微信号：Ppowo2</span>
+        </span>
         <span class="petal">◈</span>
       </span>
     </footer>
