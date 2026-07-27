@@ -151,6 +151,22 @@
     border-color: var(--mauve);
   }
 
+  footer .contact-label{
+    color: var(--ink-soft);
+  }
+
+  footer a.douyin{
+    color: var(--mauve);
+    font-weight: 600;
+    font-size: 15px;
+    border-bottom: 1px solid var(--mauve);
+  }
+
+  footer a.douyin:hover{
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
   @media (max-width: 640px){
     .trace{ left: -18px; }
     body{ padding: 10vh 8vw 10vh; }
@@ -186,7 +202,8 @@
     <footer>
       <span>huahen.dpdns.org</span>
       <span class="links">
-        <a href="https://v.douyin.com/ab7RR3IY2hE/" target="_blank" rel="noopener noreferrer">抖音</a>
+        <span class="contact-label">联系我们</span>
+        <a href="https://v.douyin.com/ab7RR3IY2hE/" target="_blank" rel="noopener noreferrer" class="douyin">抖音</a>
         <span class="petal">◈</span>
       </span>
     </footer>
