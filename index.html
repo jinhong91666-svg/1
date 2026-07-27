@@ -131,6 +131,26 @@
     color: var(--sage);
   }
 
+  footer .links{
+    display:flex;
+    gap: 18px;
+    align-items:baseline;
+  }
+
+  footer a{
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  footer a:hover{
+    color: var(--mauve);
+    border-color: var(--mauve);
+  }
+
   @media (max-width: 640px){
     .trace{ left: -18px; }
     body{ padding: 10vh 8vw 10vh; }
@@ -165,7 +185,10 @@
 
     <footer>
       <span>huahen.dpdns.org</span>
-      <span class="petal">◈</span>
+      <span class="links">
+        <a href="https://v.douyin.com/ab7RR3IY2hE/" target="_blank" rel="noopener noreferrer">抖音</a>
+        <span class="petal">◈</span>
+      </span>
     </footer>
 
   </div>
