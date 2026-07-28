@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+ <html lang="zh-CN">
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>花痕</title>
+     <style>
+         * {
+             margin: 0;
+             padding: 0;
+             box-sizing: border-box;
+         }
+         body {
+             font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+             background: #f5f1ea;
+             min-height: 100vh;
+             display: flex;
+             justify-content: center;
+             align-items: flex-start;
+             padding: 60px 20px;
+             color: #3d3530;
+         }
+         .container {
+             width: 100%;
+             max-width: 520px;
+             padding-left: 20px;
+             border-left: 1px solid #d4ccc0;
+             animation: fadeIn 1s ease-out;
+         }
+         @keyframes fadeIn {
+             from {
+                 opacity: 0;
+                 transform: translateY(10px);
+             }
+             to {
+                 opacity: 1;
+                 transform: translateY(0);
+             }
+         }
+         .label-en {
+             font-size: 12px;
+             font-style: italic;
+             color: #a89888;
+             letter-spacing: 1px;
+             margin-bottom: 12px;
+             font-family: "Georgia", serif;
+         }
+         .name {
+             font-size: 52px;
+             font-weight: 500;
+             color: #2d2520;
+             letter-spacing: 4px;
+             margin-bottom: 10px;
+             line-height: 1.2;
+         }
+         .name .accent {
+             color: #b06b6b;
+         }
+         .subtitle {
+             font-size: 13px;
+             color: #8a7d70;
+             letter-spacing: 2px;
+             margin-bottom: 40px;
+         }
+         .subtitle span {
+             margin: 0 6px;
+             color: #c0b4a5;
+         }
+         .bio {
+             font-size: 15px;
+             line-height: 2.2;
+             color: #5a4f45;
+             margin-bottom: 36px;
+             letter-spacing: 0.5px;
+         }
+         .bio p {
+             margin-bottom: 20px;
+             text-indent: 2em;
+         }
+         .bio p:first-child {
+             text-indent: 0;
+         }
+         .bio p:first-child::first-letter {
+             font-size: 36px;
+             color: #b06b6b;
+             float: left;
+             line-height: 1;
+             margin-right: 4px;
+             margin-top: 4px;
+             font-weight: 500;
+         }
+         .bio p:last-child {
+             margin-bottom: 0;
+         }
+         .contact-section {
+             margin-bottom: 36px;
+         }
+         .contact-title {
+             font-size: 16px;
+             color: #b06b6b;
+             letter-spacing: 3px;
+             margin-bottom: 20px;
+             display: flex;
+             align-items: center;
+             gap: 12px;
+             font-weight: 500;
+         }
+         .contact-title::before {
+             content: '';
+             width: 4px;
+             height: 18px;
+             background: #b06b6b;
+             border-radius: 2px;
+         }
+         .links {
+             display: flex;
+             gap: 16px;
+         }
+         .link-item {
+             flex: 1;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             gap: 8px;
+             padding: 16px 20px;
+             font-size: 15px;
+             color: #5a4f45;
+             text-decoration: none;
+             letter-spacing: 2px;
+             transition: all 0.3s ease;
+             cursor: pointer;
+             border: 1.5px solid #d4ccc0;
+             border-radius: 8px;
+             background: #faf7f2;
+             font-weight: 500;
+         }
+         .link-item:hover {
+             border-color: #b06b6b;
+             color: #b06b6b;
+             background: #fdf8f6;
+             transform: translateY(-2px);
+             box-shadow: 0 4px 16px rgba(176, 107, 107, 0.15);
+         }
+         .link-item .icon {
+             font-size: 18px;
+         }
+         .divider-dashed {
+             border: none;
+             border-top: 1px dashed #c8bfb0;
+             margin-bottom: 20px;
+         }
+         .footer {
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+         }
+         .footer-url {
+             font-size: 12px;
+             color: #a89888;
+             letter-spacing: 0.5px;
+             font-family: "Georgia", serif;
+         }
+         .footer-star {
+             font-size: 12px;
+             color: #b06b6b;
+         }
+         .wechat-popup {
+             position: fixed;
+             top: 50%;
+             left: 50%;
+             transform: translate(-50%, -50%) scale(0.9);
+             background: #faf7f2;
+             padding: 32px 44px;
+             border-radius: 2px;
+             border: 1px solid #d4ccc0;
+             opacity: 0;
+             visibility: hidden;
+             transition: all 0.3s ease;
+             z-index: 100;
+             text-align: center;
+         }
+         .wechat-popup.show {
+             opacity: 1;
+             visibility: visible;
+             transform: translate(-50%, -50%) scale(1);
+         }
+         .wechat-popup .label {
+             font-size: 12px;
+             color: #a89888;
+             letter-spacing: 2px;
+             margin-bottom: 12px;
+         }
+         .wechat-popup .id {
+             font-size: 20px;
+             color: #3d3530;
+             letter-spacing: 2px;
+             font-family: "Georgia", serif;
+         }
+         .wechat-popup .close {
+             position: absolute;
+             top: 10px;
+             right: 14px;
+             font-size: 16px;
+             color: #b8a898;
+             cursor: pointer;
+             transition: color 0.3s;
+         }
+         .wechat-popup .close:hover {
+             color: #8a7d70;
+         }
+         .overlay {
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             background: rgba(0, 0, 0, 0.2);
+             opacity: 0;
+             visibility: hidden;
+             transition: all 0.3s ease;
+             z-index: 99;
+         }
+         .overlay.show {
+             opacity: 1;
+             visibility: visible;
+         }
+         @media (max-width: 520px) {
+             body {
+                 padding: 40px 16px;
+             }
+             .container {
+                 padding-left: 16px;
+             }
+             .name {
+                 font-size: 42px;
+             }
+             .bio {
+                 font-size: 14px;
+                 line-height: 2;
+             }
+             .bio p:first-child::first-letter {
+                 font-size: 30px;
+             }
+         }
+     </style>
+ </head>
+ <body>
+     <div class="container">
+         <div class="label-en">personal space</div>
+         
+         <h1 class="name">花<span class="accent">痕</span></h1>
+         
+         <p class="subtitle">记录<span>·</span>分享<span>·</span>留痕</p>
+         
+         <div class="bio">
+             <p>你好，我是花痕。这里是我记录与分享的角落——关于生活里的所思所感，关于值得留下的点滴瞬间。</p>
+             <p>走过很多路，遇过很多人，看过春天的花怎样开满枝头，也看过秋天的叶如何铺满长街。后来才明白，生命里最深刻的东西，往往都是无声的。</p>
+             <p>就像花瓣落在水面上，轻轻一点，涟漪散去，好像什么都没发生过，但那道痕迹，已经刻在了时光里。</p>
+             <p>不追求宏大的叙事，只希望留下真实的痕迹，也希望这些文字能与你产生一些共鸣。欢迎常来看看，一起交流分享。</p>
+         </div>
+         
+         <div class="contact-section">
+             <div class="contact-title">联系我</div>
+             <div class="links">
+                 <a href="https://v.douyin.com/ab7RR3IY2hE/" target="_blank" class="link-item">
+                     <span class="icon">🎵</span>
+                     抖音
+                 </a>
+                 <div class="link-item" onclick="showWechat()">
+                     <span class="icon">💬</span>
+                     微信
+                 </div>
+             </div>
+         </div>
+         
+         <hr class="divider-dashed">
+         
+         <div class="footer">
+             <span class="footer-url">huahen.space</span>
+             <span class="footer-star">✦</span>
+         </div>
+     </div>
+     <div class="overlay" id="overlay" onclick="hideWechat()"></div>
+     
+     <div class="wechat-popup" id="wechatPopup">
+         <div class="close" onclick="hideWechat()">×</div>
+         <div class="label">微信号</div>
+         <div class="id">Ppowo2</div>
+     </div>
+     <script>
+         function showWechat() {
+             document.getElementById('wechatPopup').classList.add('show');
+             document.getElementById('overlay').classList.add('show');
+         }
+         function hideWechat() {
+             document.getElementById('wechatPopup').classList.remove('show');
+             document.getElementById('overlay').classList.remove('show');
+         }
+     </script>
+ </body>
+ </html>
